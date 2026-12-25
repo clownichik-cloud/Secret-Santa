@@ -6,62 +6,113 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>♡</title>
 <style>
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  height: 100vh;
-  overflow: hidden;
-  display: grid;
-  place-items: center;
-  background: linear-gradient(135deg,#ffe5ef,#ffc5dc,#fff0f5);
-  font-family: Georgia,serif;
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;overflow:hidden;
+ display:flex;align-items:center;justify-content:center;
+ background:linear-gradient(135deg,#fff0f5,#ffcadd,#ffe8f0);
+ font-family:Georgia,serif;
 }
-
-h1 {
-  color: #d66f98;
-  font-size: clamp(55px,12vw,100px);
-  text-shadow: 0 0 25px white;
-  animation: appear 2s ease both, pulse 3s infinite 2s;
-  z-index: 2;
+.scene{position:relative;width:100%;height:100vh;
+ display:flex;align-items:center;justify-content:center}
+.envelope{
+ position:relative;width:310px;height:210px;
+ background:#ed9fbd;border-radius:12px;
+ box-shadow:0 20px 50px #c46b913d;
+ cursor:pointer;z-index:2;
 }
-
-.heart {
-  position: absolute;
-  bottom: -30px;
-  animation: float 7s linear infinite;
-  color: #ed8fb3;
+.envelope:before{
+ content:"";position:absolute;inset:0;
+ background:#f6bad0;
+ clip-path:polygon(0 0,50% 58%,100% 0);
+ z-index:4;
+ transform-origin:top;
+ transition:transform 1s;
 }
-
-@keyframes appear {
-  from {opacity:0; transform:scale(.3)}
-  to {opacity:1; transform:scale(1)}
+.envelope:after{
+ content:"";position:absolute;inset:0;
+ background:#e991b2;
+ clip-path:polygon(0 100%,0 0,50% 58%,100% 0,100% 100%);
+ z-index:3;border-radius:10px;
 }
-
-@keyframes pulse {
-  50% { transform:scale(1.08) }
+.paper{
+ position:absolute;bottom:15px;left:5%;
+ width:90%;height:175px;
+ background:#fffafd;border-radius:9px;
+ display:flex;align-items:center;justify-content:center;
+ box-shadow:0 0 20px #c66d8d25;
+ transition:transform 1.2s;
+ z-index:2;
 }
-
-@keyframes float {
-  to { transform:translateY(-110vh) rotate(360deg); opacity:0 }
+.paper span{
+ font-size:clamp(38px,10vw,62px);
+ color:#d96e99;
+ text-shadow:0 0 15px #ffcadd;
+ opacity:0;transition:opacity 1s .7s;
+}
+.seal{
+ position:absolute;top:48%;left:50%;
+ transform:translate(-50%,-50%);
+ font-size:38px;z-index:5;
+ transition:opacity .4s;
+}
+.envelope.open:before{transform:rotateX(180deg);z-index:1}
+.envelope.open .paper{transform:translateY(-145px)}
+.envelope.open .paper span{opacity:1}
+.envelope.open .seal{opacity:0}
+.heart{
+ position:fixed;bottom:-40px;
+ animation:float 7s linear forwards;
+ pointer-events:none;z-index:10;
+}
+@keyframes float{
+ 0%{transform:translateY(0) rotate(0);opacity:0}
+ 15%{opacity:1}
+ 100%{transform:translateY(-110vh) rotate(360deg);opacity:0}
+}
+.hint{
+ position:absolute;bottom:12%;
+ color:#c56b8e;font-size:15px;
+ letter-spacing:2px;opacity:.8;
 }
 </style>
 </head>
 <body>
-
-<h1>Прости</h1>
+<div class="scene">
+ <div class="envelope" id="envelope">
+  <div class="paper">
+   <span>Прости ♡</span>
+  </div>
+  <div class="seal">💗</div>
+ </div>
+ <div class="hint" id="hint">♡</div>
+</div>
 
 <script>
-setInterval(() => {
-  const h = document.createElement('div');
-  h.className = 'heart';
-  h.textContent = ['♡','♥','💕','💗'][Math.floor(Math.random()*4)];
-  h.style.left = Math.random()*100+'vw';
-  h.style.fontSize = (20+Math.random()*25)+'px';
-  document.body.appendChild(h);
-  setTimeout(() => h.remove(),7000);
-},400);
-</script>
+const envelope=document.getElementById("envelope");
+const hint=document.getElementById("hint");
 
+envelope.addEventListener("click",()=>{
+ envelope.classList.add("open");
+ hint.style.opacity="0";
+ for(let i=0;i<30;i++){
+  setTimeout(createHeart,i*100);
+ }
+});
+
+function createHeart(){
+ const heart=document.createElement("div");
+ heart.className="heart";
+ heart.textContent=["♡","♥","💕","💗","✨"][Math.floor(Math.random()*5)];
+ heart.style.left=Math.random()*100+"vw";
+ heart.style.fontSize=20+Math.random()*25+"px";
+ heart.style.color="#e987ae";
+ heart.style.animationDuration=5+Math.random()*4+"s";
+ document.body.appendChild(heart);
+ setTimeout(()=>heart.remove(),10000);
+}
+setInterval(createHeart,1200);
+</script>
 </body>
 </html>
+
